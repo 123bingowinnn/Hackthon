@@ -1,50 +1,25 @@
-# Hackthon
+# Another Me · 你的情绪分身
 
-Wenzhou 黑客松团队协作项目。
+Wenzhou 黑客松 MVP。刷到 emo 视频 → 孵一颗只属于你情绪的蛋 → 数字分身陪你聊 → 树洞同频共鸣 → 分享 Another Me。
 
-本仓库当前阶段只初始化项目基础协作结构，暂不包含具体业务功能实现。后续开发应先补充产品需求、架构设计、任务拆分和开发规范，再进入具体编码。
-
-## 项目简介
-
-本项目用于团队协作开发黑客松作品。仓库将作为产品需求、系统架构、任务管理、开发规范、AI Coding 规则和 GitHub 协作流程的统一入口。
-
-请团队成员在开始开发前阅读：
-
-- [产品需求文档](docs/specs/prd.md)
-- [任务拆分文档](docs/specs/tasks.md)
-- [系统设计文档](docs/architecture/system-design.md)
-- [Git 协作流程](docs/development/git-workflow.md)
-- [AI 开发规则](.trae/rules/project_rules.md)
+本仓库也保留团队协作结构：需求、架构、开发规范、AI Coding 规则和 GitHub 协作模板分别在 `docs/`、`.trae/` 和 `.github/` 下维护。
 
 ## 技术栈
 
-当前尚未确定具体技术栈。
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Zustand · H5 移动端竖屏
 
-后续请在本节补充：
-
-- 前端框架：
-- 后端框架：
-- 数据库：
-- 部署平台：
-- 第三方服务：
-
-## 本地启动方式
-
-当前尚未配置具体工程运行环境。
-
-后续请在本节补充：
+## 启动
 
 ```bash
-# 1. 安装依赖
-
-# 2. 配置环境变量
-
-# 3. 启动开发服务
+pnpm install
+pnpm dev   # http://localhost:3000
 ```
 
-详细环境说明请参考 [本地环境配置](docs/development/local-setup.md)。
+首页是开发导航，可进入 5 条并行轨道：`/feed` `/hatch` `/pet` `/hollow` `/share`。
 
-## 团队协作说明
+## 并行开发
+
+**动手前先读 [CONTRACTS.md](./CONTRACTS.md)** —— 路由归属、全局 store、AI 返回契约、设计 token、共享件约定都在那。各轨道照契约开发，先用 mock 跑通自己，不等别人。
 
 团队协作入口：
 
@@ -55,10 +30,9 @@ Wenzhou 黑客松团队协作项目。
 - AI Agent 角色：[.trae/agents/](.trae/agents/)
 - GitHub 协作模板：[.github/](.github/)
 
-## 基本协作原则
+## 目录
 
-- 开发前先确认需求、任务和验收标准。
-- 每个分支和 Pull Request 只处理一个明确任务。
-- 禁止直接向 `main` 或 `master` 分支提交代码。
-- 涉及安全、权限、支付、用户数据和隐私数据的改动必须人工 Review。
-- 使用 AI Coding 工具时，必须遵守 `.trae/rules/` 下的项目规则。
+- `lib/` 契约层：`types.ts`（类型）`store.ts`（状态）`petFusion.ts` `douyin.ts`
+- `mock/` 假数据：情绪 / 标签 / 视频 / 树洞热评 / 宠物部件
+- `components/` 共享组件：`PhoneFrame` `PetStage`(★) `Placeholder`
+- `app/<track>/` 各轨道页面
