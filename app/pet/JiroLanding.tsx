@@ -11,7 +11,8 @@ import {
 } from "@/lib/jiroSprites";
 
 const SCENE = { width: 720, height: 720 };
-const LOOP_MS = 7200;
+const ENTER_MS = 1750;
+const POST_ENTER_LOOP_MS = 5600;
 
 const CALM_SEQUENCE: JiroFrameStep[] = [
   { id: 0, ms: 420 },
@@ -59,12 +60,16 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-function phase(t: number) {
-  if (t < 0.24) return { name: "enter", pt: t / 0.24 };
-  if (t < 0.42) return { name: "greet", pt: (t - 0.24) / 0.18 };
-  if (t < 0.64) return { name: "listen", pt: (t - 0.42) / 0.22 };
-  if (t < 0.82) return { name: "comfort", pt: (t - 0.64) / 0.18 };
-  return { name: "idle", pt: (t - 0.82) / 0.18 };
+function phase(elapsed: number) {
+  if (elapsed < ENTER_MS) {
+    return { name: "enter", pt: elapsed / ENTER_MS };
+  }
+
+  const t = ((elapsed - ENTER_MS) % POST_ENTER_LOOP_MS) / POST_ENTER_LOOP_MS;
+  if (t < 0.24) return { name: "greet", pt: t / 0.24 };
+  if (t < 0.52) return { name: "listen", pt: (t - 0.24) / 0.28 };
+  if (t < 0.76) return { name: "comfort", pt: (t - 0.52) / 0.24 };
+  return { name: "idle", pt: (t - 0.76) / 0.24 };
 }
 
 function drawRoundedRect(
@@ -119,8 +124,7 @@ function drawScene(
   image: HTMLImageElement,
   elapsed: number,
 ) {
-  const t = (elapsed % LOOP_MS) / LOOP_MS;
-  const current = phase(t);
+  const current = phase(elapsed);
   const bob = Math.sin(elapsed * 0.006) * 6;
   const pulse = Math.sin(elapsed * 0.003) * 0.5 + 0.5;
 
@@ -225,9 +229,11 @@ function LandingCanvas() {
     let frameRequest = 0;
     const image = new Image();
     image.src = JIRO_SHEET.src;
+    let startedAt = 0;
 
     const render = (now: number) => {
-      drawScene(ctx, image, now);
+      if (startedAt === 0) startedAt = now;
+      drawScene(ctx, image, now - startedAt);
       frameRequest = requestAnimationFrame(render);
     };
 
