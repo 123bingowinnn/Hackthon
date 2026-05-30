@@ -1,65 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+
+// 开发导航 + 临时落地：列出 5 条并行轨道入口
+const TRACKS = [
+  {
+    href: "/feed",
+    track: "A",
+    title: "信息流 · 蛋卡片",
+    desc: "情绪打标 → 卡片 → 落地",
+    emoji: "🥚",
+  },
+  {
+    href: "/hatch",
+    track: "B",
+    title: "孵蛋 · 标签融合",
+    desc: "裂纹光效 → 答案之书 → 生宠",
+    emoji: "✨",
+  },
+  {
+    href: "/pet",
+    track: "C",
+    title: "数字分身 · 陪聊",
+    desc: "表情动作 + 液态气泡选择题",
+    emoji: "🐣",
+  },
+  {
+    href: "/hollow",
+    track: "D",
+    title: "树洞 · 同频热评",
+    desc: "挂心事 → 摇树 → 抖音热评",
+    emoji: "🌳",
+  },
+  {
+    href: "/share",
+    track: "E",
+    title: "分享 · Another Me",
+    desc: "宠物海报 + 标签文案",
+    emoji: "📮",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="phone-frame flex flex-col px-5 pt-14 pb-8">
+      <header className="mb-8">
+        <p className="text-xs font-medium tracking-[0.3em] text-brand">
+          ANOTHER ME
+        </p>
+        <h1 className="mt-2 text-3xl font-bold">你的情绪分身</h1>
+        <p className="mt-2 text-sm text-muted">
+          刷到 emo 视频 → 孵一颗只属于你情绪的蛋
+        </p>
+      </header>
+
+      <nav className="flex flex-col gap-3">
+        {TRACKS.map((t) => (
+          <Link
+            key={t.href}
+            href={t.href}
+            className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition active:scale-[0.98]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <span className="text-2xl">{t.emoji}</span>
+            <span className="flex-1">
+              <span className="block text-sm font-semibold">{t.title}</span>
+              <span className="block text-xs text-muted">{t.desc}</span>
+            </span>
+            <span className="text-xs font-medium text-brand">轨道 {t.track}</span>
+          </Link>
+        ))}
+      </nav>
+
+      <footer className="mt-auto pt-8 text-center text-xs text-muted">
+        P0 地基已就绪 · 各轨道可并行开发 · 见 CONTRACTS.md
+      </footer>
+    </main>
   );
 }

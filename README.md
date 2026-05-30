@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Another Me · 你的情绪分身
 
-## Getting Started
+抖音黑客松 MVP。刷到 emo 视频 → 孵一颗只属于你情绪的蛋 → 数字分身陪你聊 → 树洞同频共鸣 → 分享 Another Me。
 
-First, run the development server:
+## 技术栈
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Zustand · H5 移动端竖屏
+
+## 启动
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+首页是开发导航，可进入 5 条并行轨道：`/feed` `/hatch` `/pet` `/hollow` `/share`。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 并行开发
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**动手前先读 [CONTRACTS.md](./CONTRACTS.md)** —— 路由归属、全局 store、AI 返回契约、设计 token、共享件约定都在那。各轨道照契约开发，先用 mock 跑通自己，不等别人。
 
-## Learn More
+## 目录
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lib/` 契约层：`types.ts`（类型）`store.ts`（状态）`petFusion.ts` `douyin.ts`
+- `mock/` 假数据：情绪 / 标签 / 视频 / 树洞热评 / 宠物部件
+- `components/` 共享组件：`PhoneFrame` `PetStage`(★) `Placeholder`
+- `app/<track>/` 各轨道页面

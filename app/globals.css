@@ -2,25 +2,75 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
+  --muted: #8a8a8a;
+  --line: #ececec;
+  --brand: #ffb84c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+
+  /* 情绪色（也可在运行时用 EMOTIONS[key].color 内联） */
+  --color-emo: #6b7aa1;
+  --color-anxious: #e8a87c;
+  --color-lonely: #7c9cbf;
+  --color-tired: #a78ba6;
+  --color-calm: #8fb9a8;
+  --color-healing: #f2c14e;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
+  background: #f2f2f5; /* 手机框外背景（桌面预览时可见） */
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 竖屏手机容器：移动端全屏，桌面居中成手机条 */
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--background);
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (min-width: 480px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .phone-frame {
+    margin: 24px auto;
+    min-height: calc(100dvh - 48px);
+    border-radius: 32px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+  }
+}
+
+/* 液态气泡基础（轨道 C 完善 goo 效果） */
+.liquid-bubble {
+  background: var(--background);
+  border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
 }
