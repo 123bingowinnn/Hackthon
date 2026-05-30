@@ -45,13 +45,18 @@ export const useAppStore = create<AppState>()(
 // 避免 SSR / localStorage 的 hydration mismatch：
 // 需要读持久化状态的组件先等 hydrated 再渲染真实内容。
 export function useHasHydrated(): boolean {
-  const [hydrated, setHydrated] = useState(false);
+  const [hydrated, setHydrated] = useState(() =>
+    typeof window !== 'undefined' &&
+      Boolean(useAppStore.persist?.hasHydrated?.()),
+  );
+
   useEffect(() => {
-    const unsub = useAppStore.persist.onFinishHydration(() =>
-      setHydrated(true),
-    );
-    setHydrated(useAppStore.persist.hasHydrated());
+    const persist = useAppStore.persist;
+    if (!persist) return;
+
+    const unsub = persist.onFinishHydration(() => setHydrated(true));
     return unsub;
   }, []);
+
   return hydrated;
 }
